@@ -1,0 +1,442 @@
+
+/* ==================================================
+   GARDENIA — EDITORIAL CAMPAIGN HERO
+================================================== */
+
+.hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+
+  min-height: 100svh;
+  height: 100svh;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+
+  padding:
+    max(30px, env(safe-area-inset-top, 0px))
+    clamp(24px, 5.5vw, 88px)
+    clamp(40px, 7vh, 90px);
+
+  background:
+    radial-gradient(
+      ellipse at 75% 48%,
+      rgba(107, 76, 42, .22),
+      transparent 48%
+    ),
+    linear-gradient(
+      115deg,
+      #17110D 0%,
+      #21170F 48%,
+      #100C09 100%
+    );
+
+  color: var(--cream);
+}
+
+/* ===== Atmospheric boutique footage ===== */
+
+.hero__video {
+  position: absolute;
+  inset: 0;
+  z-index: -3;
+
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+
+  opacity: .32;
+  filter:
+    brightness(.52)
+    saturate(.48)
+    sepia(.18)
+    contrast(1.12);
+}
+
+/* Directional lighting */
+
+/* ===== Cinematic radial lighting ===== */
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+
+  background:
+    /* Deep shadow concentrated around the text */
+    radial-gradient(
+      ellipse 65% 85% at 12% 78%,
+      rgba(5, 4, 3, .94) 0%,
+      rgba(5, 4, 3, .78) 35%,
+      rgba(5, 4, 3, .38) 65%,
+      transparent 100%
+    ),
+
+    /* Subtle top shadow for navigation */
+    linear-gradient(
+      to bottom,
+      rgba(5, 4, 3, .48) 0%,
+      transparent 30%
+    ),
+
+    /* Gentle bottom vignette */
+    linear-gradient(
+      to top,
+      rgba(5, 4, 3, .32) 0%,
+      transparent 35%
+    );
+}
+
+/* Physical surface grain.
+   Subtle irregularity instead of a flat digital background. */
+
+.hero::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+
+  opacity: .16;
+
+  background-image:
+    repeating-linear-gradient(
+      0deg,
+      transparent 0px,
+      rgba(255,255,255,.025) 1px,
+      transparent 2px,
+      transparent 5px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      transparent 0px,
+      rgba(0,0,0,.06) 1px,
+      transparent 2px,
+      transparent 6px
+    ),
+    radial-gradient(
+      ellipse at 70% 45%,
+      rgba(217,180,106,.12),
+      transparent 55%
+    );
+
+  mix-blend-mode: soft-light;
+}
+
+/* ===== Navigation ===== */
+
+.hero__nav {
+  position: relative;
+  z-index: 5;
+
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 30px;
+}
+
+.hero__mark {
+  display: flex;
+  flex-direction: column;
+  text-decoration: none;
+  line-height: 1;
+}
+
+.hero__mark b {
+  font-family: var(--display);
+  font-size: clamp(1.5rem, 2.1vw, 2rem);
+  font-weight: 400;
+  letter-spacing: .12em;
+  color: var(--cream);
+}
+
+.hero__mark span {
+  margin-top: 9px;
+  padding-left: 3px;
+
+  font-size: .58rem;
+  letter-spacing: .52em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.hero__links {
+  display: flex;
+  align-items: center;
+  gap: clamp(22px, 3.5vw, 52px);
+
+  list-style: none;
+  margin: 7px 0 0;
+  padding: 0;
+}
+
+.hero__links a {
+  position: relative;
+  text-decoration: none;
+
+  font-size: .68rem;
+  letter-spacing: .23em;
+  text-transform: uppercase;
+
+  color: rgba(243,235,221,.82);
+  transition: color .3s ease;
+}
+
+.hero__links a::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -8px;
+
+  width: 0;
+  height: 1px;
+  background: var(--gold);
+
+  transition: width .35s ease;
+}
+
+.hero__links a:hover {
+  color: var(--gold-soft);
+}
+
+.hero__links a:hover::after {
+  width: 100%;
+}
+
+/* ===== Main campaign copy ===== */
+
+.hero__copy {
+  position: relative;
+  z-index: 2;
+
+  width: min(760px, 75%);
+  margin-top: auto;
+}
+
+.hero__eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+
+  font-size: .66rem;
+  letter-spacing: .42em;
+  text-transform: uppercase;
+  color: var(--gold);
+
+  margin: 0 0 28px;
+}
+
+.hero__eyebrow::before {
+  content: '';
+  display: block;
+  width: 34px;
+  height: 1px;
+  background: var(--gold);
+}
+
+.hero__copy h1 {
+  max-width: 760px;
+
+  font-family: var(--display);
+  font-weight: 400;
+
+  font-size: clamp(3.3rem, 7.5vw, 7rem);
+  line-height: .98;
+  letter-spacing: -.045em;
+
+  margin: 0 0 42px;
+  text-wrap: balance;
+}
+
+.hero__copy h1 em {
+  color: var(--gold);
+  font-weight: 400;
+}
+
+/* ===== Actions ===== */
+
+.hero__actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 18px 36px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  text-decoration: none;
+  text-transform: uppercase;
+
+  font-size: .68rem;
+  font-weight: 500;
+  letter-spacing: .22em;
+
+  transition:
+    background .3s,
+    color .3s,
+    border-color .3s;
+}
+
+.btn--gold {
+  padding: 19px 29px;
+  background: var(--gold);
+  color: var(--ink);
+}
+
+.btn--gold:hover {
+  background: var(--cream);
+}
+
+.btn--link {
+  padding: 17px 0;
+  color: var(--cream);
+
+  border-bottom: 1px solid rgba(243,235,221,.45);
+}
+
+.btn--link:hover {
+  color: var(--gold);
+  border-color: var(--gold);
+}
+
+/* ===== Campaign details ===== */
+
+.hero__ctl {
+  position: absolute;
+  z-index: 4;
+  right: clamp(24px, 5.5vw, 88px);
+  bottom: clamp(40px, 7vh, 90px);
+
+  width: 48px;
+  height: 48px;
+
+  display: grid;
+  place-items: center;
+
+  border: 1px solid rgba(243,235,221,.4);
+  border-radius: 50%;
+
+  background: rgba(23,17,13,.4);
+  color: var(--cream);
+
+  cursor: pointer;
+  backdrop-filter: blur(8px);
+
+  transition: border-color .3s, background .3s;
+}
+
+.hero__ctl:hover {
+  border-color: var(--gold);
+  background: rgba(217,180,106,.15);
+}
+
+/* ===== Entrance animation ===== */
+
+.hero__eyebrow,
+.hero__copy h1,
+.hero__actions {
+  opacity: 0;
+  animation: campaign-rise 1s cubic-bezier(.2,.7,.2,1) forwards;
+}
+
+.hero__copy h1 {
+  animation-delay: .12s;
+}
+
+.hero__actions {
+  animation-delay: .25s;
+}
+
+@keyframes campaign-rise {
+  from {
+    opacity: 0;
+    transform: translateY(25px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ===== Responsive ===== */
+
+@media (max-width: 700px) {
+  .hero {
+    min-height: 100svh;
+    height: 100svh;
+
+    padding:
+      max(24px, env(safe-area-inset-top, 0px))
+      23px
+      42px;
+  }
+
+  .hero__links {
+    display: none;
+  }
+
+  .hero__copy {
+    width: 100%;
+  }
+
+  .hero__copy h1 {
+    font-size: clamp(3.1rem, 13vw, 5rem);
+    margin-bottom: 32px;
+  }
+
+  .hero__eyebrow {
+    font-size: .6rem;
+    margin-bottom: 22px;
+  }
+
+  .hero__actions {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .btn--gold {
+    padding: 17px 22px;
+  }
+
+  .btn--link {
+    padding: 12px 0;
+  }
+
+  .hero__ctl {
+    right: 22px;
+    top: 27px;
+    bottom: auto;
+    width: 40px;
+    height: 40px;
+  }
+
+  .hero::before {
+    background:
+      linear-gradient(
+        90deg,
+        rgba(23,17,13,.9),
+        rgba(23,17,13,.42)
+      ),
+      linear-gradient(
+        0deg,
+        rgba(12,8,5,.85),
+        transparent 75%
+      );
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero__eyebrow,
+  .hero__copy h1,
+  .hero__actions {
+    opacity: 1;
+    animation: none;
+  }
+}

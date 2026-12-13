@@ -1,0 +1,2 @@
+/* Replaces the Vite starter styles. Everything else lives in styles/site.css */
+#root { max-width: none; margin: 0; padding: 0; text-align: left; }

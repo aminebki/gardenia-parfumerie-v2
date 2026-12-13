@@ -1,0 +1,24 @@
+/* ===== Contact ===== */
+.contact { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(32px, 6vw, 96px); align-items: start; }
+.contact__actions { display: flex; flex-wrap: wrap; gap: 14px; }
+
+.details {
+  margin: 0; display: grid; gap: 0;
+  border-top: 1px solid rgba(11,9,7,.18);
+}
+.detail {
+  display: flex; gap: 18px; padding: 1.4rem 0;
+  border-bottom: 1px solid rgba(11,9,7,.18);
+}
+.detail__icon { color: var(--gold-deep); padding-top: 2px; flex: none; }
+.detail dt {
+  font-size: .7rem; letter-spacing: .3em; text-transform: uppercase;
+  font-weight: 400; color: var(--gold-deep); margin-bottom: .4rem;
+}
+.detail dd {
+  margin: 0; font-family: var(--display);
+  font-size: clamp(1.1rem, 1.6vw, 1.35rem); overflow-wrap: anywhere;
+}
+.tbc { font-family: var(--body); font-size: .95rem; color: var(--ink-soft); font-style: italic; }
+
+@media (max-width: 800px) { .contact { grid-template-columns: 1fr; } }

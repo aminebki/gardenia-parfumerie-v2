@@ -1,0 +1,149 @@
+/* ===== Scroll-driven brand introduction ===== */
+
+.stage { --p: 0; position: relative; height: 300vh; }
+.stage__sticky {
+  position: sticky; top: 0;
+  height: 100vh; height: 100svh;
+  overflow: hidden; /* crops the oversized bottle */
+}
+.stage .hero { height: 100%; min-height: 0; }
+
+.stage .hero__copy { opacity: clamp(0, calc(1 - var(--p) * 4), 1); }
+
+.stage[data-covered='true'] .hero__copy,
+.stage[data-covered='true'] .hero__ctl { visibility: hidden; }
+
+.intro {
+  --veil: clamp(0, calc(var(--p) / 0.28), 1);
+  --b: clamp(0, calc((var(--p) - 0.24) / 0.30), 1);
+  --m: clamp(0, calc((var(--p) - 0.52) / 0.14), 1);
+  --t1: clamp(0, calc((var(--p) - 0.56) / 0.12), 1);
+  --t2: clamp(0, calc((var(--p) - 0.64) / 0.12), 1);
+  --t3: clamp(0, calc((var(--p) - 0.72) / 0.12), 1);
+
+  position: absolute; inset: 0;
+  pointer-events: none;
+  color: var(--gold-soft);
+}
+
+.intro__veil {
+  position: absolute; inset: 0;
+  background: var(--ink);
+  opacity: var(--veil);
+  -webkit-mask-image: linear-gradient(to bottom, transparent 70px, #000 140px);
+  mask-image: linear-gradient(to bottom, transparent 70px, #000 140px);
+}
+
+/* Warm gold spotlight */
+.intro__glow {
+  position: absolute;
+  inset: 0;
+  opacity: var(--b);
+  background: radial-gradient(
+    ellipse 26% 40% at 50% 50%,
+    rgba(217,180,106,.28),
+    rgba(184,145,75,.10) 55%,
+    transparent 72%
+  );
+}
+
+/* ===== THE SUBJECT — 120svh. It bleeds far beyond the page:
+   cropped top and bottom, and after the slide it crops off the
+   LEFT EDGE too. This is the "campaign poster" move. ===== */
+.intro__bottle {
+  position: absolute; left: 50%; top: 50%;
+  height: min(120svh, 1150px); aspect-ratio: 200 / 360;
+  opacity: var(--b);
+  transform:
+    translate(calc(-50% - var(--m) * 30vw), calc(-50% + (1 - var(--b)) * 24svh))
+    scale(calc(0.88 + var(--b) * 0.12));
+  will-change: transform, opacity;
+}
+.intro__img, .intro__svg {
+  width: 100%; height: 100%; object-fit: contain; display: block;
+}
+.intro__img { filter: drop-shadow(0 50px 70px rgba(0,0,0,.65)); }
+.intro__shadow {
+  position: absolute; left: 6%; right: 6%; bottom: -1%; height: 3.5%;
+  background: radial-gradient(ellipse at center, rgba(0,0,0,.65), transparent 70%);
+}
+
+/* ===== Intro text ===== */
+.intro__text {
+  position: absolute; left: 54%; top: 50%;
+  transform: translateY(-50%);
+  width: min(30rem, 38vw);
+}
+.intro__eyebrow, .intro__title, .intro__body {
+  opacity: var(--t1);
+  transform: translateY(calc((1 - var(--t1)) * 16px));
+}
+.intro__eyebrow {
+  font-family: var(--body);
+  font-size: .72rem;
+  letter-spacing: .38em;
+  text-transform: uppercase;
+  color: #D9B46A;
+  margin: 0 0 1.2rem;
+}
+
+.intro__title {
+  font-family: var(--display); font-weight: 400; color: var(--cream);
+  font-size: clamp(1.9rem, 3.8vw, 3.4rem); line-height: 1.08;
+  margin: 0 0 1.4rem; text-wrap: balance;
+  opacity: var(--t2);
+  transform: translateY(calc((1 - var(--t2)) * 16px));
+}
+.intro__body {
+  font-family: var(--body); font-weight: 300; color: var(--muted);
+  font-size: clamp(.98rem, 1.15vw, 1.1rem); line-height: 1.7; margin: 0;
+  opacity: var(--t3);
+  transform: translateY(calc((1 - var(--t3)) * 16px));
+}
+
+.intro__cue {
+  position: absolute; left: 50%; bottom: 28px;
+  transform: translateX(-50%);
+  font-family: var(--body); font-size: .68rem; letter-spacing: .3em;
+  text-transform: uppercase; color: var(--cream);
+  opacity: clamp(0, calc(1 - var(--p) * 10), 1);
+}
+
+/* ===== Phones ===== */
+@media (max-width: 700px) {
+  .stage { height: 240vh; }
+  .intro__bottle {
+    height: min(58svh, 480px);
+    transform:
+      translate(-50%, calc(-50% - var(--m) * 18svh + (1 - var(--b)) * 16svh))
+      scale(calc(0.88 + var(--b) * 0.12));
+  }
+  .intro__text {
+    left: 0; right: 0; top: auto; bottom: 5svh; transform: none;
+    width: auto;
+    padding-left: max(20px, env(safe-area-inset-left, 0px));
+    padding-right: max(20px, env(safe-area-inset-right, 0px));
+  }
+  .intro__title { font-size: clamp(1.5rem, 6.4vw, 2rem); }
+  .intro__body { font-size: .95rem; line-height: 1.6; }
+}
+
+/* ===== Reduced motion ===== */
+@media (prefers-reduced-motion: reduce) {
+  .stage { height: auto; }
+  .stage__sticky { position: relative; height: auto; overflow: visible; }
+  .stage .hero { height: clamp(540px, 56.25vw, 100svh); }
+  .stage .hero__copy { opacity: 1; }
+  .intro {
+    --veil: 1; --b: 1; --m: 1; --t1: 1; --t2: 1; --t3: 1;
+    position: relative; inset: auto; pointer-events: auto;
+    background: var(--ink);
+    min-height: 80svh;
+    display: grid; place-items: center;
+    padding: 12svh max(20px, env(safe-area-inset-left, 0px));
+  }
+  .intro__veil, .intro__glow, .intro__cue { display: none; }
+  .intro__bottle, .intro__text { position: relative; left: auto; top: auto; transform: none; }
+  .intro__bottle { height: min(60svh, 520px); margin-bottom: 2rem; }
+  .intro__text { width: min(34rem, 100%); }
+}
